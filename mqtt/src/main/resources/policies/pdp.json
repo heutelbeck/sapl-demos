@@ -6,15 +6,14 @@
 	},
 	"variables": {
 		"mqtt": {
-			"defaultBrokerConfigName": "demo",
-			"brokerConfig": [
-				{
-					"name": "demo",
+			"default": "demo",
+			"brokers": {
+				"demo": {
 					"brokerAddress": "localhost",
 					"brokerPort": 1883,
 					"clientId": "demo-pip"
 				}
-			]
+			}
 		}
 	}
 }
