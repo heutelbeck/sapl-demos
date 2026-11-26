@@ -19,6 +19,8 @@ package io.sapl.demo.vaadin.views;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Set;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -28,6 +30,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.NativeLabel;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.browserless.SpringBrowserlessTest;
+import com.vaadin.browserless.internal.Routes;
 
 @SpringBootTest
 @DisplayName("Navigation and component enforcement")
@@ -35,6 +38,15 @@ class NavigationEnforcementTests extends SpringBrowserlessTest {
 
     private static final String ADMIN_PAGE      = "admin-page";
     private static final String ANNOTATION_PAGE = "annotation-page";
+
+    @Override
+    protected Routes discoverRoutes() {
+        // Browserless 25.3's scanner requires ClassGraph 4, while SAPL uses ClassGraph 5.
+        var routes = new Routes();
+        routes.getRoutes().addAll(Set.of(HomePage.class, AdminPage.class, AnnotationPage.class,
+                ConstraintHandlingPage.class, SingleAndMultisubscriptionPage.class, LoginView.class));
+        return routes;
+    }
 
     @Test
     @WithMockUser(username = "user", roles = "USER")
