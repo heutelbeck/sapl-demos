@@ -30,7 +30,7 @@
 
 	<groupId>io.sapl</groupId>
 	<artifactId>hitl-clinical-trial</artifactId>
-	<version>4.1.2</version>
+	<version>4.1.6</version>
 	<packaging>jar</packaging>
 
 	<inceptionYear>2017-2026</inceptionYear>
@@ -43,10 +43,10 @@
 		<java.version>21</java.version>
 
 		<!-- Dependencies -->
-		<vaadin.version>25.2.1</vaadin.version>
+		<vaadin.version>25.3.6</vaadin.version>
 		<spring-ai.version>2.0.0-M6</spring-ai.version>
 		<lombok.version>1.18.46</lombok.version>
-		<sapl.version>4.1.2</sapl.version>
+		<sapl.version>4.1.6</sapl.version>
 		<testcontainers.version>2.0.2</testcontainers.version>
 
 		<!-- Maven Plug-Ins -->
