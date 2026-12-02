@@ -17,7 +17,7 @@ package io.sapl.embedded.demo;
 
 import io.sapl.api.pdp.AuthorizationDecision;
 import io.sapl.api.pdp.AuthorizationSubscription;
-import io.sapl.pdp.BlockingPolicyDecisionPoint;
+import io.sapl.pdp.MultiplexingBlockingPolicyDecisionPoint;
 import io.sapl.pdp.PDPComponents;
 import io.sapl.pdp.PolicyDecisionPointBuilder;
 import org.slf4j.Logger;
@@ -136,7 +136,7 @@ public class EmbeddedPDPDemo implements Callable<Integer> {
      * Single decision via the blocking PDP. decideOnce returns the value
      * directly, no Reactor on the call path.
      */
-    private static void blockingDecisionDemo(BlockingPolicyDecisionPoint pdp) {
+    private static void blockingDecisionDemo(MultiplexingBlockingPolicyDecisionPoint pdp) {
         LOGGER.info("");
         LOGGER.info("Demo Part 1: Single blocking decisions via decideOnce()");
         var readDecision = pdp.decideOnce(READ_SUBSCRIPTION);
@@ -152,7 +152,7 @@ public class EmbeddedPDPDemo implements Callable<Integer> {
      * delivers updated decisions whenever the authorization context
      * changes. Always close the stream (try-with-resources).
      */
-    private static void streamingDecisionDemo(BlockingPolicyDecisionPoint pdp) throws InterruptedException {
+    private static void streamingDecisionDemo(MultiplexingBlockingPolicyDecisionPoint pdp) throws InterruptedException {
         LOGGER.info("");
         LOGGER.info("Demo Part 2: Streaming decisions via decide()");
         try (var stream = pdp.decide(READ_SUBSCRIPTION)) {
@@ -171,7 +171,7 @@ public class EmbeddedPDPDemo implements Callable<Integer> {
         LOGGER.info("Decision for action '{}': {}", action, authzDecision.decision());
     }
 
-    private static void runBlockingDecideOnceBenchmark(BlockingPolicyDecisionPoint pdp) {
+    private static void runBlockingDecideOnceBenchmark(MultiplexingBlockingPolicyDecisionPoint pdp) {
         var runs = getRuns();
         LOGGER.info("");
         LOGGER.info("Demo Part 3: Benchmark for decideOnce() (single blocking decision).");
@@ -192,7 +192,7 @@ public class EmbeddedPDPDemo implements Callable<Integer> {
         LOGGER.info(LINE);
     }
 
-    private static void runStreamingDecideTakeOneBenchmark(BlockingPolicyDecisionPoint pdp) throws InterruptedException {
+    private static void runStreamingDecideTakeOneBenchmark(MultiplexingBlockingPolicyDecisionPoint pdp) throws InterruptedException {
         var runs = getRuns();
         LOGGER.info("");
         LOGGER.info("Demo Part 4: Benchmark for decide() reading the first decision off the stream.");
