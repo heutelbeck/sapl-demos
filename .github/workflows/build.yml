@@ -93,6 +93,11 @@ jobs:
       with:
         node-version: '20'
 
+    - name: Install the SAPL engine when its version is not published
+      uses: ./.github/actions/install-sapl-engine
+      with:
+        ref: '5.0.0'
+
     - name: Add auth-server to /etc/hosts
       if: ${{ matrix.os == 'ubuntu-latest' }}
       run: echo "127.0.0.1 auth-server" | sudo tee -a /etc/hosts
