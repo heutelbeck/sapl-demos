@@ -96,7 +96,7 @@ jobs:
     - name: Install the SAPL engine when its version is not published
       uses: ./.github/actions/install-sapl-engine
       with:
-        ref: '5.0.0'
+        ref: 'master'
 
     - name: Add auth-server to /etc/hosts
       if: ${{ matrix.os == 'ubuntu-latest' }}
