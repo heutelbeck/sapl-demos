@@ -19,10 +19,10 @@ io:
   sapl:
     pdp:
       embedded:
-        print-text-report: true
-        print-json-report: false
-        print-trace: false
-        pretty-print-reports: false
+        printTextReport: true
+        printJsonReport: false
+        printTrace: false
+        prettyPrintReports: false
 
 vaadin:
   launch-browser: false

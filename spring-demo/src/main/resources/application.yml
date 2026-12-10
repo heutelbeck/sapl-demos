@@ -5,13 +5,13 @@ io:
   sapl:
     pdp:
       embedded:
-        pdp-config-type: RESOURCES
-        config-path: /policies
-        policies-path: /policies
-        print-text-report: true
-        print-json-report: false
-        print-trace: false
-        pretty-print-reports: false
+        pdpConfigType: RESOURCES
+        configPath: /policies
+        policiesPath: /policies
+        printTextReport: true
+        printJsonReport: false
+        printTrace: false
+        prettyPrintReports: false
 
 spring:
   main:

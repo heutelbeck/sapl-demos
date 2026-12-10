@@ -274,7 +274,7 @@ For decision visibility add to `application.properties`:
 
 ```properties
 logging.level.io.sapl=DEBUG
-io.sapl.pdp.embedded.print-json-report=true
+io.sapl.pdp.embedded.printJsonReport=true
 ```
 
 ## Related Demos

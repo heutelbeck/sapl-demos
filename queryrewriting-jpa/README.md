@@ -267,24 +267,24 @@ For custom configuration, you can set these properties in `application.yml`:
 ```yaml
 io.sapl.pdp:
   embedded:
-    pdp-config-type: RESOURCES
-    policies-path: /policies
+    pdpConfigType: RESOURCES
+    policiesPath: /policies
 ```
 
-**io.sapl.pdp.embedded.pdp-config-type** determines where to load policies from. Use RESOURCES to load from the classpath (bundled in the JAR), DIRECTORY to load from a directory on disk, MULTI_DIRECTORY for multi-tenant subdirectories, or BUNDLES for multi-tenant .saplbundle files.
+**io.sapl.pdp.embedded.pdpConfigType** determines where to load policies from. Use RESOURCES to load from the classpath (bundled in the JAR), DIRECTORY to load from a directory on disk, MULTI_DIRECTORY for multi-tenant subdirectories, or BUNDLES for multi-tenant .saplbundle files.
 
-**io.sapl.pdp.embedded.policies-path** specifies the path containing .sapl policy files. For RESOURCES, this is relative to the classpath root.
+**io.sapl.pdp.embedded.policiesPath** specifies the path containing .sapl policy files. For RESOURCES, this is relative to the classpath root.
 
-**io.sapl.pdp.embedded.config-path** specifies the path containing the optional pdp.json configuration file, which can define the combining algorithm and variables.
+**io.sapl.pdp.embedded.configPath** specifies the path containing the optional pdp.json configuration file, which can define the combining algorithm and variables.
 
 For debugging, you can enable decision reporting:
 
 ```yaml
 io.sapl.pdp:
   embedded:
-    print-text-report: true
-    print-json-report: true
-    print-trace: true
+    printTextReport: true
+    printJsonReport: true
+    printTrace: true
 ```
 
 ### Placing Policies

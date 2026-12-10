@@ -186,7 +186,7 @@ The application uses default SAPL configuration. Key properties (all optional wi
 ```yaml
 io.sapl.pdp:
   embedded:
-    pdp-config-type: RESOURCES      # Load policies from classpath
-    policies-path: /policies        # Path to policy files
-    print-text-report: true         # Enable human-readable decision reports
+    pdpConfigType: RESOURCES      # Load policies from classpath
+    policiesPath: /policies        # Path to policy files
+    printTextReport: true         # Enable human-readable decision reports
 ```
