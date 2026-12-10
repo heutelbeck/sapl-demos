@@ -7,9 +7,9 @@
 	"variables": {
 		"jwt": {
 			"publicKeyServer": {
-				"uri": "http://auth-server:9000/public-key/{kid}",
+				"url": "http://auth-server:9000/public-key/{kid}",
 				"method": "GET",
-				"allowInsecureHttp": true
+				"allowInsecureTransport": true
 			},
 			"whitelist": {}
 		}
