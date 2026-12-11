@@ -1,5 +1,9 @@
 {
-	"algorithm": "DENY_UNLESS_PERMIT",
+	"algorithm": {
+		"votingMode": "PRIORITY_DENY",
+		"defaultDecision": "DENY",
+		"errorHandling": "ABSTAIN"
+	},
 	"variables": {
 				   "jwt": {
 		                    "publicKeyServer": {
