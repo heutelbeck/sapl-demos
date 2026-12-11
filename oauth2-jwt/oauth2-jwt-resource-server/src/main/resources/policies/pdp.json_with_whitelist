@@ -8,7 +8,7 @@
 				   "jwt": {
 		                    "publicKeyServer": {
                                                  "url":    "http://auth-server:9000/public-key/{kid}",
-                                                 "method": "POST",
+                                                 "method": "GET", 
                                                  "allowInsecureTransport": true
                                                },
 					        "whitelist" : {
