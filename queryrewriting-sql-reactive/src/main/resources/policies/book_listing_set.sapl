@@ -13,7 +13,7 @@ deny
 policy "enforce filtering"
 permit
 obligation {
-                "type": "relational:queryRewriting",
+                "type": "sql:queryRewriting",
                 "criteria": [
                     { "column": "category", "op": "in", "value": subject.principal.dataScope }
                 ]
