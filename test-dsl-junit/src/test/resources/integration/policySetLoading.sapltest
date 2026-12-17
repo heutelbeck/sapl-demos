@@ -130,6 +130,13 @@ requirement "Integration test with all combining algorithms" {
         when "WILLI" attempts "read" on "foo"
         // At least one deny exists -> deny
         expect deny;
+
+    scenario "no policy applies to another resource"
+        given
+            - priority deny or abstain errors propagate
+        when "WILLI" attempts "read" on "baz"
+        // No policy is written for "baz", so none applies
+        expect not-applicable;
 }
 
 requirement "Integration test with mocking" {

@@ -119,3 +119,73 @@ requirement "Doctors and nurses can update non-diagnosis fields" {
         on "patient"
         expect permit;
 }
+
+requirement "Visitors see patient data depending on whether they are relatives" {
+
+    given
+        - document "patient_repository_policyset"
+
+    scenario "relative can access patient data"
+        given
+            - attribute "relativesMock" any.<patient.relatives> emits ["Dominic"]
+        when
+            { "name": "Dominic", "authorities": [{"authority": "ROLE_VISITOR"}] }
+        attempts
+            { "java": { "name": "findById", "instanceof": [{"simpleName": "PatientRepository"}] } }
+        on { "id": 1 }
+        expect permit;
+
+    scenario "visitor who is no relative can access patient data"
+        given
+            - attribute "relativesMock" any.<patient.relatives> emits ["Julia"]
+        when
+            { "name": "Dominic", "authorities": [{"authority": "ROLE_VISITOR"}] }
+        attempts
+            { "java": { "name": "findById", "instanceof": [{"simpleName": "PatientRepository"}] } }
+        on { "id": 1 }
+        expect permit;
+
+    scenario "user without a role cannot access patient data"
+        when
+            { "name": "Mallory", "authorities": [{"authority": "ROLE_UNKNOWN"}] }
+        attempts
+            { "java": { "name": "findById", "instanceof": [{"simpleName": "PatientRepository"}] } }
+        on { "id": 1 }
+        expect not-applicable;
+}
+
+requirement "Only the system may search patients by name" {
+
+    given
+        - document "patient_repository_policyset"
+
+    scenario "system can search by name"
+        when
+            { "name": "system", "authorities": [{"authority": "ROLE_SYSTEM"}] }
+        attempts
+            { "java": { "name": "findByName", "instanceof": [{"simpleName": "PatientRepository"}] } }
+        on "Lenny"
+        expect permit;
+
+    scenario "doctor cannot search by name"
+        when
+            { "name": "Julia", "authorities": [{"authority": "ROLE_DOCTOR"}] }
+        attempts
+            { "java": { "name": "findByName", "instanceof": [{"simpleName": "PatientRepository"}] } }
+        on "Lenny"
+        expect not-applicable;
+}
+
+requirement "The policy set applies only to the patient repository" {
+
+    given
+        - document "patient_repository_policyset"
+
+    scenario "action on another class is not decided by the set"
+        when
+            { "name": "Julia", "authorities": [{"authority": "ROLE_DOCTOR"}] }
+        attempts
+            { "java": { "name": "findById", "instanceof": [{"simpleName": "OtherRepository"}] } }
+        on { "id": 1 }
+        expect not-applicable;
+}

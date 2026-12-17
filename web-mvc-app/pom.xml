@@ -190,7 +190,7 @@
 				<artifactId>sapl-maven-plugin</artifactId>
 				<version>${sapl.version}</version>
 				<configuration>
-					<policySetHitRatio>100</policySetHitRatio>
+					<documentHitRatio>100</documentHitRatio>
 					<policyConditionHitRatio>70</policyConditionHitRatio>
 				</configuration>
 				<executions>

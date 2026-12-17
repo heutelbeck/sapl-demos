@@ -153,8 +153,7 @@
 				<artifactId>sapl-maven-plugin</artifactId>
 				<version>${sapl.version}</version>
 				<configuration>
-					<policySetHitRatio>100</policySetHitRatio>
-					<policyHitRatio>100</policyHitRatio>
+					<documentHitRatio>100</documentHitRatio>
 					<policyConditionHitRatio>95</policyConditionHitRatio>
 				</configuration>
 				<executions>
