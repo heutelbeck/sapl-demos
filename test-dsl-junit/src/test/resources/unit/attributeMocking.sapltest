@@ -135,33 +135,34 @@ requirement "Attribute streaming with then blocks" {
             - attribute any.<test.upper> is called once;
 }
 
-requirement "Attribute mocking with object entities" {
+requirement "Attribute mocking with entity matchers" {
 
     // Use policyWithSinglePIP
     given
         - document "policyWithSinglePIP"
 
-    // An entity matcher that does not match the actual entity skips the mock; the
-    // attribute then resolves via the registered PIP. The subject is the string
-    // "willi", so an object/array entity matcher never matches and the real test.upper
-    // answers with "WILLI", permitting the request. Each mock emits "NOT_WILLI" to make
-    // the fallthrough observable: had the mock applied, the policy would be not-applicable.
+    // The entity of test.upper is the text left of .<, here the subject name.
+    // Each mock answers only for the entity its matcher accepts, so the subject
+    // selects the mock that decides.
 
-    scenario "object entity matcher skips the mock, real PIP answers"
+    scenario "the entity selects the mock of willi"
         given
-            - attribute "upperMock" {"id": 1, "name": "willi"}.<test.upper> emits "NOT_WILLI"
+            - attribute "upperWilli" "willi".<test.upper> emits "WILLI"
+            - attribute "upperKlaus" "klaus".<test.upper> emits "KLAUS"
         when "willi" attempts "read" on "something"
         expect permit;
 
-    scenario "matching-object entity matcher skips the mock, real PIP answers"
+    scenario "the entity selects the mock of klaus"
         given
-            - attribute "upperMock" matching object.<test.upper> emits "NOT_WILLI"
-        when "willi" attempts "read" on "something"
-        expect permit;
+            - attribute "upperWilli" "willi".<test.upper> emits "WILLI"
+            - attribute "upperKlaus" "klaus".<test.upper> emits "KLAUS"
+        when "klaus" attempts "read" on "something"
+        expect not-applicable;
 
-    scenario "array entity matcher skips the mock, real PIP answers"
+    scenario "a text matcher selects the entity by its beginning"
         given
-            - attribute "upperMock" ["willi", "admin"].<test.upper> emits "NOT_WILLI"
+            - attribute "upperW" matching text starting with "wil".<test.upper> emits "WILLI"
+            - attribute "upperK" matching text starting with "kla".<test.upper> emits "KLAUS"
         when "willi" attempts "read" on "something"
         expect permit;
 }
