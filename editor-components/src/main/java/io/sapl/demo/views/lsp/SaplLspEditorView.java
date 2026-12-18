@@ -36,8 +36,20 @@ import io.sapl.vaadin.lsp.SaplEditorLsp;
 import io.sapl.vaadin.lsp.SaplEditorLspConfiguration;
 import io.sapl.vaadin.lsp.SaplEditorLspConfiguration.AutocompleteTrigger;
 import lombok.extern.slf4j.Slf4j;
+import lombok.val;
 
 import java.io.Serial;
+import java.util.List;
+import java.util.Set;
+
+import static io.sapl.api.coverage.CoverageItemKind.CONDITION;
+import static io.sapl.api.coverage.CoverageItemKind.POLICY;
+import static io.sapl.api.coverage.CoverageResult.ERROR;
+import static io.sapl.api.coverage.CoverageResult.FALSE;
+import static io.sapl.api.coverage.CoverageResult.INDETERMINATE;
+import static io.sapl.api.coverage.CoverageResult.NOT_APPLICABLE;
+import static io.sapl.api.coverage.CoverageResult.PERMIT;
+import static io.sapl.api.coverage.CoverageResult.TRUE;
 
 /**
  * Demo view for the new LSP-based SAPL editor using CodeMirror 6.
@@ -249,14 +261,19 @@ public class SaplLspEditorView extends VerticalLayout {
 
     private void applySampleCoverage() {
         var coverage = new PolicyCoverageData("document-access-control", DEFAULT_POLICY, "policy");
-        coverage.recordTargetHit(true, 7, 8);
-        coverage.recordConditionHit(0, 10, 10, 0, 0, true);
-        coverage.recordConditionHit(0, 10, 10, 0, 0, true);
-        coverage.recordConditionHit(0, 10, 10, 0, 0, false);
-        coverage.recordConditionHit(1, 11, 11, 0, 0, true);
-        coverage.recordConditionHit(1, 11, 11, 0, 0, false);
-        coverage.recordConditionHit(2, 12, 12, 0, 0, true);
-        coverage.recordConditionHit(3, 13, 13, 0, 0, false);
+        coverage.registerItem(POLICY, 5, 23, 0, 0, Set.of(PERMIT, NOT_APPLICABLE));
+        coverage.registerItem(CONDITION, 7, 7, 4, 20, Set.of(TRUE, FALSE));
+        coverage.registerItem(CONDITION, 10, 10, 4, 38, Set.of(TRUE, FALSE));
+        coverage.registerItem(CONDITION, 11, 11, 4, 36, Set.of(TRUE, FALSE));
+        for (val result : List.of(PERMIT, PERMIT, NOT_APPLICABLE, INDETERMINATE)) {
+            coverage.recordHit(POLICY, 5, 23, 0, 0, result);
+        }
+        for (val result : List.of(TRUE, TRUE, TRUE, FALSE)) {
+            coverage.recordHit(CONDITION, 7, 7, 4, 20, result);
+        }
+        for (val result : List.of(TRUE, TRUE, ERROR)) {
+            coverage.recordHit(CONDITION, 10, 10, 4, 38, result);
+        }
         editor.setCoverage(coverage);
         log.info("Applied sample coverage for policy '{}'", coverage.getDocumentName());
     }
