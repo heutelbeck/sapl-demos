@@ -30,7 +30,7 @@ set -euo pipefail
 #   --for-expression-coverage-ratio <n>   Required For-Expression Coverage Ratio
 #   --policy-coverage-ratio <n>           Required Policy Coverage Ratio
 #   --policy-set-coverage-ratio <n>       Required Policy Set Coverage Ratio
-#   --covered-result-ratio <n>            Required Covered Result Ratio
+#   --branch-coverage-ratio <n>           Required Branch Coverage Ratio
 #
 # Exit codes:
 #
