@@ -175,7 +175,7 @@
 				<version>${sapl.version}</version>
 				<configuration>
 					<documentHitRatio>100</documentHitRatio>
-					<policyConditionHitRatio>100</policyConditionHitRatio>
+					<overallCoverageRatio>100</overallCoverageRatio>
 				</configuration>
 				<executions>
 					<execution>

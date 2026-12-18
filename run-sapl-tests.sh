@@ -23,17 +23,22 @@ set -euo pipefail
 #
 # Quality gate thresholds (0-100, 0 = disabled):
 #
-#   --policy-set-hit-ratio <n>     Required policy set hit ratio
-#   --policy-hit-ratio <n>         Required policy hit ratio
-#   --condition-hit-ratio <n>      Required condition hit ratio
-#   --branch-coverage-ratio <n>    Required branch coverage ratio
+#   --document-hit-ratio <n>              Required Document Hit Ratio
+#   --overall-coverage-ratio <n>          Required Overall Coverage Ratio
+#   --schema-coverage-ratio <n>           Required Schema Coverage Ratio
+#   --condition-coverage-ratio <n>        Required Condition Coverage Ratio
+#   --for-expression-coverage-ratio <n>   Required For-Expression Coverage Ratio
+#   --policy-coverage-ratio <n>           Required Policy Coverage Ratio
+#   --policy-set-coverage-ratio <n>       Required Policy Set Coverage Ratio
+#   --covered-result-ratio <n>            Required Covered Result Ratio
 #
 # Exit codes:
 #
 #   0  All tests passed (and quality gate met, if configured)
 #   1  Error during test execution (I/O, parse errors)
-#   2  One or more tests failed
-#   3  Quality gate not met (tests passed but coverage below threshold)
+#   2  Invalid command line
+#   3  One or more tests failed
+#   4  Quality gate not met (tests passed but coverage below threshold)
 #
 # Installation:
 #
@@ -82,70 +87,70 @@ run_tests "test-dsl-junit" \
     "${SCRIPT_DIR}/test-dsl-junit/src/main/resources" \
     "${SCRIPT_DIR}/test-dsl-junit/src/test/resources" \
     "${SCRIPT_DIR}/test-dsl-junit/target/sapl-testcommand-coverage" \
-    --policy-set-hit-ratio 100 --policy-hit-ratio 100 --condition-hit-ratio 70
+    --document-hit-ratio 100 --overall-coverage-ratio 70
 
 # test-dsl-programmatic: unit tests
 run_tests "test-dsl-programmatic (unit)" \
     "${SCRIPT_DIR}/test-dsl-programmatic/src/main/resources/policies" \
     "${SCRIPT_DIR}/test-dsl-programmatic/src/test/resources/unit" \
     "${SCRIPT_DIR}/test-dsl-programmatic/target/sapl-testcommand-coverage" \
-    --policy-set-hit-ratio 100 --policy-hit-ratio 100 --condition-hit-ratio 50
+    --document-hit-ratio 100 --overall-coverage-ratio 50
 
 # webflux
 run_tests "webflux" \
     "${SCRIPT_DIR}/webflux/src/main/resources/policies" \
     "${SCRIPT_DIR}/webflux/src/test/resources/unit" \
     "${SCRIPT_DIR}/webflux/target/sapl-testcommand-coverage" \
-    --policy-set-hit-ratio 100 --policy-hit-ratio 100 --condition-hit-ratio 95
+    --document-hit-ratio 100 --overall-coverage-ratio 95
 
 # web-mvc-app
 run_tests "web-mvc-app" \
     "${SCRIPT_DIR}/web-mvc-app/src/main/resources/policies" \
     "${SCRIPT_DIR}/web-mvc-app/src/test/resources/unit" \
     "${SCRIPT_DIR}/web-mvc-app/target/sapl-testcommand-coverage" \
-    --policy-set-hit-ratio 100 --condition-hit-ratio 70
+    --document-hit-ratio 100 --overall-coverage-ratio 70
 
 # queryrewriting-jpa
 run_tests "queryrewriting-jpa" \
     "${SCRIPT_DIR}/queryrewriting-jpa/src/main/resources/policies" \
     "${SCRIPT_DIR}/queryrewriting-jpa/src/test/resources/unit" \
     "${SCRIPT_DIR}/queryrewriting-jpa/target/sapl-testcommand-coverage" \
-    --policy-set-hit-ratio 100 --condition-hit-ratio 100
+    --document-hit-ratio 100 --overall-coverage-ratio 100
 
 # queryrewriting-sql-reactive
 run_tests "queryrewriting-sql-reactive" \
     "${SCRIPT_DIR}/queryrewriting-sql-reactive/src/main/resources/policies" \
     "${SCRIPT_DIR}/queryrewriting-sql-reactive/src/test/resources/unit" \
     "${SCRIPT_DIR}/queryrewriting-sql-reactive/target/sapl-testcommand-coverage" \
-    --policy-set-hit-ratio 100 --condition-hit-ratio 100
+    --document-hit-ratio 100 --overall-coverage-ratio 100
 
 # queryrewriting-mongodb-reactive
 run_tests "queryrewriting-mongodb-reactive" \
     "${SCRIPT_DIR}/queryrewriting-mongodb-reactive/src/main/resources/policies" \
     "${SCRIPT_DIR}/queryrewriting-mongodb-reactive/src/test/resources/unit" \
     "${SCRIPT_DIR}/queryrewriting-mongodb-reactive/target/sapl-testcommand-coverage" \
-    --policy-set-hit-ratio 100 --condition-hit-ratio 100
+    --document-hit-ratio 100 --overall-coverage-ratio 100
 
 # webflux-authorizationmanager
 run_tests "webflux-authorizationmanager" \
     "${SCRIPT_DIR}/webflux-authorizationmanager/src/main/resources/policies" \
     "${SCRIPT_DIR}/webflux-authorizationmanager/src/test/resources/unit" \
     "${SCRIPT_DIR}/webflux-authorizationmanager/target/sapl-testcommand-coverage" \
-    --policy-set-hit-ratio 100 --condition-hit-ratio 100
+    --document-hit-ratio 100 --overall-coverage-ratio 100
 
 # web-authorizationmanager
 run_tests "web-authorizationmanager" \
     "${SCRIPT_DIR}/web-authorizationmanager/src/main/resources/policies" \
     "${SCRIPT_DIR}/web-authorizationmanager/src/test/resources/unit" \
     "${SCRIPT_DIR}/web-authorizationmanager/target/sapl-testcommand-coverage" \
-    --policy-set-hit-ratio 100 --condition-hit-ratio 100
+    --document-hit-ratio 100 --overall-coverage-ratio 100
 
 # mqtt
 run_tests "mqtt" \
     "${SCRIPT_DIR}/mqtt/src/main/resources/policies" \
     "${SCRIPT_DIR}/mqtt/src/test/resources/unit" \
     "${SCRIPT_DIR}/mqtt/target/sapl-testcommand-coverage" \
-    --policy-hit-ratio 100 --condition-hit-ratio 100
+    --document-hit-ratio 100 --overall-coverage-ratio 100
 
 echo "========================================"
 echo "Results: $((total - failures))/${total} passed"

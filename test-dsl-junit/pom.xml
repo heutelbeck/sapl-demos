@@ -134,7 +134,7 @@
 				<version>${sapl.version}</version>
 				<configuration>
 					<documentHitRatio>100</documentHitRatio>
-					<policyConditionHitRatio>70</policyConditionHitRatio>
+					<overallCoverageRatio>70</overallCoverageRatio>
 					<failOnDisabledTests>false</failOnDisabledTests>
 					<enableSonarReport>true</enableSonarReport>
 					<enableHtmlReport>true</enableHtmlReport>
