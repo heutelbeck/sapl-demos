@@ -32,11 +32,17 @@ io.sapl.pdp:
     prettyPrintReports: false
     
 
-# The following lines of configuration are for connecting the application to a remote PDP.
-# To do so, replace the dependency to sapl-spring-pdp-embedded with sapl-spring-pdp-remote
-# The following settings are select that it will connect to a sapl-node you started locally with mvn spring-boot:run
+# The following lines connect the application to a remote PDP instead of the embedded one.
+# Set enabled to true and start a SAPL Node with this demo's policies and a client with
+# Basic authentication. The settings connect over RSocket to a node started locally
+# without TLS on its default RSocket port 7000. Plaintext is for local development only.
   remote:
-    host: http://localhost:8443
+    enabled: false
+    host: localhost
+    tls: false
+    allow-insecure-transport: true
+    key: ${SAPL_NODE_KEY:}
+    secret: ${SAPL_NODE_SECRET:}
 
 # The context path and port to use for this demo application
 # (http://localhost:8080)
